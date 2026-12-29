@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>xCyborg/html — HTML Sandbox on GitHub Pages</title>
+    <meta
+      name="description"
+      content="Live GitHub Pages home for Sami's xCyborg/html repository: browse original sandbox files, inspect commit history, and experiment with HTML directly in your browser."
+    />
+    <meta property="og:title" content="xCyborg/html — HTML Sandbox" />
+    <meta
+      property="og:description"
+      content="A lightweight HTML playground hosted on GitHub Pages, complete with repo file previews, commit history, and a live HTML sandbox."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b84a27'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23fff'%3E%26lt%3B%2F%26gt%3B%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (!stored && prefersDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" id="brand-link" aria-label="xCyborg/html home">
+          <span class="brand-owner">xCyborg</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-repo">html</span>
+        </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#files" id="nav-files">Files</a>
+          <a class="nav-link" href="#history" id="nav-history">History</a>
+          <a class="nav-link" href="#sandbox" id="nav-sandbox">Sandbox</a>
+          <button
+            class="theme-toggle"
+            type="button"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          >
+            <svg
+              class="icon-sun"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg
+              class="icon-moon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-meta">
+            <span>Public Repository</span>
+            <span>xcyborg.github.io/html</span>
+            <span>Created Sep 4, 2025</span>
+          </div>
+          <h1 class="hero-title">A tiny HTML sandbox, now live on the web.</h1>
+          <p class="hero-lead">
+            Started as Sami’s <em>Mac HTML</em> testbed, touched remotely from VS Code
+            without cloning, and now published on GitHub Pages via Antigravity. Zero
+            frameworks, zero build step — just plain HTML, CSS, and JavaScript.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#files" id="cta-explore">Explore repo files</a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/xCyborg/html"
+              target="_blank"
+              rel="noopener noreferrer"
+              id="cta-github"
+            >
+              View on GitHub
+            </a>
+          </div>
+
+          <div class="repo-strip" role="region" aria-label="Repository overview">
+            <div class="stat-cell">
+              <span class="stat-label">Owner</span>
+              <span class="stat-value">xCyborg</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Pages Branch</span>
+              <span class="stat-value">gh-pages</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Original Files</span>
+              <span class="stat-value">3 files</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label">Stack</span>
+              <span class="stat-value">HTML / CSS / JS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="files">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">01 / Repository Files</span>
+              <h2 class="section-title">Original files, preserved</h2>
+            </div>
+            <p class="section-note">
+              Inspect the exact contents of the original repo files or toggle a live
+              preview for <code>hello.html</code>.
+            </p>
+          </div>
+
+          <div class="explorer">
+            <div class="explorer-bar">
+              <div class="tab-list" role="tablist" aria-label="Repository files">
+                <button
+                  class="file-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-hello"
+                  aria-selected="true"
+                  aria-controls="explorer-panel"
+                  data-file="hello.html"
+                >
+                  hello.html
+                </button>
+                <button
+                  class="file-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-readme"
+                  aria-selected="false"
+                  aria-controls="explorer-panel"
+                  data-file="README.md"
+                >
+                  README.md
+                </button>
+                <button
+                  class="file-tab"
+                  type="button"
+                  role="tab"
+                  id="tab-hi"
+                  aria-selected="false"
+                  aria-controls="explorer-panel"
+                  data-file="hi.txt"
+                >
+                  hi.txt
+                </button>
+              </div>
+              <div class="explorer-tools">
+                <button
+                  class="tool-btn"
+                  type="button"
+                  id="toggle-preview"
+                  aria-pressed="false"
+                >
+                  Preview
+                </button>
+                <button class="tool-btn" type="button" id="copy-file">Copy</button>
+              </div>
+            </div>
+
+            <div class="explorer-body" id="explorer-panel" role="tabpanel" aria-labelledby="tab-hello">
+              <pre class="code-view" id="file-code"></pre>
+              <iframe
+                class="preview-frame"
+                id="file-preview"
+                title="Rendered HTML preview of hello.html"
+                sandbox=""
+                hidden
+              ></iframe>
+            </div>
+
+            <div class="explorer-footer">
+              <span id="file-meta">hello.html · 109 bytes</span>
+              <a class="raw-link" id="file-raw-link" href="hello.html" target="_blank" rel="noopener noreferrer">
+                Open raw file →
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="history">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">02 / Timeline</span>
+              <h2 class="section-title">How it got here</h2>
+            </div>
+            <p class="section-note">
+              Every milestone from the first local commit to this live GitHub Pages deployment.
+            </p>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2026-12-29">2026-12-29</time>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <p class="timeline-msg">Published GitHub Pages site</p>
+                  <span class="commit-hash">gh-pages</span>
+                </div>
+                <p class="timeline-desc">
+                  Added this static landing page and live HTML playground with Antigravity,
+                  keeping <code>master</code> untouched.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2026-03-07">2026-03-07</time>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <p class="timeline-msg">remote access commit from vs code :-D</p>
+                  <span class="commit-hash">1144898</span>
+                </div>
+                <p class="timeline-desc">
+                  Edited <code>README.md</code> and <code>hello.html</code> via VS Code’s
+                  Remote Repositories feature without local cloning.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2025-09-04">2025-09-04</time>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <p class="timeline-msg">Create hi.txt</p>
+                  <span class="commit-hash">6788fee</span>
+                </div>
+                <p class="timeline-desc">Added a simple plain-text hello file by Sami Benx.</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2025-09-04">2025-09-04</time>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <p class="timeline-msg">Create README.md</p>
+                  <span class="commit-hash">9078c98</span>
+                </div>
+                <p class="timeline-desc">
+                  First README commit starting with <code>!! Whatever</code>.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <time class="timeline-date" datetime="2025-09-04">2025-09-04</time>
+              <div class="timeline-content">
+                <div class="timeline-head">
+                  <p class="timeline-msg">init HTML</p>
+                  <span class="commit-hash">5367a68</span>
+                </div>
+                <p class="timeline-desc">
+                  Initial commit creating <code>hello.html</code> — the seed of the repo.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="sandbox">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">03 / Interactive Playground</span>
+              <h2 class="section-title">Try HTML live</h2>
+            </div>
+            <p class="section-note">
+              Edit HTML &amp; CSS directly in your browser. Everything renders inside a
+              sandboxed iframe with scripts disabled.
+            </p>
+          </div>
+
+          <div class="playground">
+            <div class="playground-bar">
+              <div class="preset-group" role="group" aria-label="HTML presets">
+                <button class="preset-btn is-active" type="button" id="preset-hello" data-preset="hello">
+                  hello.html
+                </button>
+                <button class="preset-btn" type="button" id="preset-card" data-preset="card">
+                  Styled card
+                </button>
+                <button class="preset-btn" type="button" id="preset-notes" data-preset="notes">
+                  Simple list
+                </button>
+              </div>
+              <button class="tool-btn" type="button" id="reset-sandbox">Reset</button>
+            </div>
+            <div class="playground-grid">
+              <div class="editor-pane">
+                <label class="pane-label" for="sandbox-editor">HTML Source</label>
+                <textarea
+                  class="code-editor"
+                  id="sandbox-editor"
+                  spellcheck="false"
+                  aria-label="Editable HTML source code"
+                ></textarea>
+              </div>
+              <div class="preview-pane">
+                <span class="pane-label">Live Output</span>
+                <iframe
+                  class="sandbox-iframe"
+                  id="sandbox-output"
+                  title="Live HTML playground preview"
+                  sandbox=""
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>xCyborg/html · Hosted on GitHub Pages</span>
+        <div class="footer-links">
+          <a href="hello.html">hello.html</a>
+          <a href="hi.txt">hi.txt</a>
+          <a href="https://github.com/xCyborg/html" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/xCyborg/html/tree/master" target="_blank" rel="noopener noreferrer">master</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

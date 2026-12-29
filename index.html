@@ -3,89 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>xCyborg/html — HTML Sandbox on GitHub Pages</title>
-    <meta
-      name="description"
-      content="Live GitHub Pages home for Sami's xCyborg/html repository: browse original sandbox files, inspect commit history, and experiment with HTML directly in your browser."
-    />
-    <meta property="og:title" content="xCyborg/html — HTML Sandbox" />
-    <meta
-      property="og:description"
-      content="A lightweight HTML playground hosted on GitHub Pages, complete with repo file previews, commit history, and a live HTML sandbox."
-    />
-    <meta property="og:type" content="website" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b84a27'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23fff'%3E%26lt%3B%2F%26gt%3B%3C/text%3E%3C/svg%3E"
-    />
+    <title>xCyborg/html — HTMX + Basecoat Sandbox</title>
+    <meta name="description" content="GitHub Pages home for Sami's xCyborg/html repository built with HTMX and Basecoat CSS." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b84a27'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23fff'%3E%26lt%3B%2F%26gt%3B%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <script>
-      (function () {
-        const stored = localStorage.getItem("theme");
-        const prefersDark =
-          window.matchMedia &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (stored === "dark" || (!stored && prefersDark)) {
-          document.documentElement.setAttribute("data-theme", "dark");
-        }
-      })();
+      try {
+        const t = localStorage.getItem("themeMode");
+        if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches)
+          document.documentElement.classList.add("dark");
+      } catch {}
     </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.5.2/dist/basecoat.cdn.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.5.2/dist/js/basecoat.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/basecoat-css@1.5.2/dist/js/code-block.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" defer></script>
   </head>
   <body>
     <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#top" id="brand-link" aria-label="xCyborg/html home">
-          <span class="brand-owner">xCyborg</span>
-          <span class="brand-sep">/</span>
-          <span class="brand-repo">html</span>
-        </a>
-        <nav class="header-nav" aria-label="Primary navigation">
-          <a class="nav-link" href="#files" id="nav-files">Files</a>
-          <a class="nav-link" href="#history" id="nav-history">History</a>
-          <a class="nav-link" href="#sandbox" id="nav-sandbox">Sandbox</a>
-          <button
-            class="theme-toggle"
-            type="button"
-            id="theme-toggle"
-            aria-label="Toggle color theme"
-            title="Toggle color theme"
-          >
-            <svg
-              class="icon-sun"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <svg
-              class="icon-moon"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
+      <div class="wrap header-in">
+        <a class="brand" href="#top"><span class="muted">xCyborg /</span> <strong>html</strong></a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#files">Files</a>
+          <a href="#history">History</a>
+          <a href="#sandbox">Sandbox</a>
+          <button type="button" id="theme-toggle" class="btn" data-variant="outline" data-size="icon-sm" aria-label="Toggle theme" onclick="window.basecoat.theme.toggle()">
+            <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
         </nav>
       </div>
@@ -93,259 +40,169 @@
 
     <main id="top">
       <section class="hero">
-        <div class="container">
-          <div class="hero-meta">
+        <div class="wrap">
+          <div class="hero-meta mono">
             <span>Public Repository</span>
             <span>xcyborg.github.io/html</span>
             <span>Created Sep 4, 2025</span>
           </div>
-          <h1 class="hero-title">A tiny HTML sandbox, now live on the web.</h1>
-          <p class="hero-lead">
-            Started as Sami’s <em>Mac HTML</em> testbed, touched remotely from VS Code
-            without cloning, and now published on GitHub Pages via Antigravity. Zero
-            frameworks, zero build step — just plain HTML, CSS, and JavaScript.
+          <h1>A tiny HTML sandbox, now live on the web.</h1>
+          <p>
+            Started as Sami’s <em>Mac HTML</em> testbed, touched remotely from VS Code without cloning,
+            and now built with <strong>HTMX</strong> and <strong>Basecoat CSS</strong> — zero build step,
+            minimal JavaScript, easy to read by hand.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#files" id="cta-explore">Explore repo files</a>
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/xCyborg/html"
-              target="_blank"
-              rel="noopener noreferrer"
-              id="cta-github"
-            >
-              View on GitHub
-            </a>
+          <div class="actions">
+            <a class="btn" href="#files">Explore repo files</a>
+            <a class="btn" data-variant="outline" href="https://github.com/xCyborg/html" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+          </div>
+          <dl class="stats" aria-label="Repository overview">
+            <div><dt>Owner</dt><dd>xCyborg</dd></div>
+            <div><dt>Branch</dt><dd>htmx-basecoat</dd></div>
+            <div><dt>Original Files</dt><dd>3 files</dd></div>
+            <div><dt>Stack</dt><dd>HTMX + Basecoat</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="sec" id="files">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <span class="kicker">01 / Repository Files</span>
+              <h2>Original files, preserved</h2>
+            </div>
+            <p>Tabs and preview swap static HTML partials directly via <code>hx-get</code>.</p>
           </div>
 
-          <div class="repo-strip" role="region" aria-label="Repository overview">
-            <div class="stat-cell">
-              <span class="stat-label">Owner</span>
-              <span class="stat-value">xCyborg</span>
+          <div class="panel-card">
+            <div class="toolbar">
+              <div class="tabs">
+                <nav role="tablist" aria-label="Repository files">
+                  <button type="button" class="btn" data-variant="ghost" data-size="sm" role="tab" aria-selected="true" hx-get="partials/file-hello.html" hx-target="#file-panel">hello.html</button>
+                  <button type="button" class="btn" data-variant="ghost" data-size="sm" role="tab" aria-selected="false" hx-get="partials/file-readme.html" hx-target="#file-panel">README.md</button>
+                  <button type="button" class="btn" data-variant="ghost" data-size="sm" role="tab" aria-selected="false" hx-get="partials/file-hi.html" hx-target="#file-panel">hi.txt</button>
+                </nav>
+              </div>
             </div>
-            <div class="stat-cell">
-              <span class="stat-label">Pages Branch</span>
-              <span class="stat-value">gh-pages</span>
-            </div>
-            <div class="stat-cell">
-              <span class="stat-label">Original Files</span>
-              <span class="stat-value">3 files</span>
-            </div>
-            <div class="stat-cell">
-              <span class="stat-label">Stack</span>
-              <span class="stat-value">HTML / CSS / JS</span>
+            <div id="file-panel">
+              <div class="code-block flat">
+                <header>
+                  <span class="mono">hello.html</span>
+                  <div>
+                    <button type="button" class="btn" data-variant="ghost" data-size="xs" hx-get="partials/file-hello-preview.html" hx-target="#file-panel">Preview</button>
+                    <button type="button" class="btn" data-variant="ghost" data-size="xs" data-copy><span class="copy">Copy</span><span class="check">Copied</span></button>
+                  </div>
+                </header>
+                <pre tabindex="0" aria-label="hello.html source"><code>&lt;html&gt;
+ &lt;body&gt;
+  &lt;p&gt;Hello HTML X&lt;/p&gt;
+  &lt;p&gt;Enhanced remotely with VS Code "remote repo!"&lt;/p&gt;
+ &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <footer class="mono">
+                  <span>hello.html · 109 bytes</span>
+                  <a class="raw-link" href="hello.html" target="_blank" rel="noopener noreferrer">Open hello.html →</a>
+                </footer>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section" id="files">
-        <div class="container">
-          <div class="section-header">
+      <section class="sec" id="history">
+        <div class="wrap">
+          <div class="sec-head">
             <div>
-              <span class="section-kicker">01 / Repository Files</span>
-              <h2 class="section-title">Original files, preserved</h2>
+              <span class="kicker">02 / Timeline</span>
+              <h2>How it got here</h2>
             </div>
-            <p class="section-note">
-              Inspect the exact contents of the original repo files or toggle a live
-              preview for <code>hello.html</code>.
-            </p>
-          </div>
-
-          <div class="explorer">
-            <div class="explorer-bar">
-              <div class="tab-list" role="tablist" aria-label="Repository files">
-                <button
-                  class="file-tab"
-                  type="button"
-                  role="tab"
-                  id="tab-hello"
-                  aria-selected="true"
-                  aria-controls="explorer-panel"
-                  data-file="hello.html"
-                >
-                  hello.html
-                </button>
-                <button
-                  class="file-tab"
-                  type="button"
-                  role="tab"
-                  id="tab-readme"
-                  aria-selected="false"
-                  aria-controls="explorer-panel"
-                  data-file="README.md"
-                >
-                  README.md
-                </button>
-                <button
-                  class="file-tab"
-                  type="button"
-                  role="tab"
-                  id="tab-hi"
-                  aria-selected="false"
-                  aria-controls="explorer-panel"
-                  data-file="hi.txt"
-                >
-                  hi.txt
-                </button>
-              </div>
-              <div class="explorer-tools">
-                <button
-                  class="tool-btn"
-                  type="button"
-                  id="toggle-preview"
-                  aria-pressed="false"
-                >
-                  Preview
-                </button>
-                <button class="tool-btn" type="button" id="copy-file">Copy</button>
-              </div>
-            </div>
-
-            <div class="explorer-body" id="explorer-panel" role="tabpanel" aria-labelledby="tab-hello">
-              <pre class="code-view" id="file-code"></pre>
-              <iframe
-                class="preview-frame"
-                id="file-preview"
-                title="Rendered HTML preview of hello.html"
-                sandbox=""
-                hidden
-              ></iframe>
-            </div>
-
-            <div class="explorer-footer">
-              <span id="file-meta">hello.html · 109 bytes</span>
-              <a class="raw-link" id="file-raw-link" href="hello.html" target="_blank" rel="noopener noreferrer">
-                Open raw file →
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="history">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker">02 / Timeline</span>
-              <h2 class="section-title">How it got here</h2>
-            </div>
-            <p class="section-note">
-              Every milestone from the first local commit to this live GitHub Pages deployment.
-            </p>
+            <p>Every milestone from the first local commit to this HTMX + Basecoat branch.</p>
           </div>
 
           <ol class="timeline">
-            <li class="timeline-item">
-              <time class="timeline-date" datetime="2026-12-29">2026-12-29</time>
-              <div class="timeline-content">
-                <div class="timeline-head">
-                  <p class="timeline-msg">Published GitHub Pages site</p>
-                  <span class="commit-hash">gh-pages</span>
-                </div>
-                <p class="timeline-desc">
-                  Added this static landing page and live HTML playground with Antigravity,
-                  keeping <code>master</code> untouched.
-                </p>
+            <li>
+              <time datetime="2026-12-29">2026-12-29</time>
+              <div>
+                <h3>Rebuilt with HTMX &amp; Basecoat <span class="hash">htmx-basecoat</span></h3>
+                <p>Swapped vanilla JS tab/copy code for HTMX partials and Basecoat components.</p>
               </div>
             </li>
-            <li class="timeline-item">
-              <time class="timeline-date" datetime="2026-03-07">2026-03-07</time>
-              <div class="timeline-content">
-                <div class="timeline-head">
-                  <p class="timeline-msg">remote access commit from vs code :-D</p>
-                  <span class="commit-hash">1144898</span>
-                </div>
-                <p class="timeline-desc">
-                  Edited <code>README.md</code> and <code>hello.html</code> via VS Code’s
-                  Remote Repositories feature without local cloning.
-                </p>
+            <li>
+              <time datetime="2026-12-29">2026-12-29</time>
+              <div>
+                <h3>Published GitHub Pages site <span class="hash">gh-pages</span></h3>
+                <p>Added the static landing page and HTML sandbox, keeping <code>master</code> untouched.</p>
               </div>
             </li>
-            <li class="timeline-item">
-              <time class="timeline-date" datetime="2025-09-04">2025-09-04</time>
-              <div class="timeline-content">
-                <div class="timeline-head">
-                  <p class="timeline-msg">Create hi.txt</p>
-                  <span class="commit-hash">6788fee</span>
-                </div>
-                <p class="timeline-desc">Added a simple plain-text hello file by Sami Benx.</p>
+            <li>
+              <time datetime="2026-03-07">2026-03-07</time>
+              <div>
+                <h3>remote access commit from vs code :-D <span class="hash">1144898</span></h3>
+                <p>Edited <code>README.md</code> and <code>hello.html</code> via VS Code without local cloning.</p>
               </div>
             </li>
-            <li class="timeline-item">
-              <time class="timeline-date" datetime="2025-09-04">2025-09-04</time>
-              <div class="timeline-content">
-                <div class="timeline-head">
-                  <p class="timeline-msg">Create README.md</p>
-                  <span class="commit-hash">9078c98</span>
-                </div>
-                <p class="timeline-desc">
-                  First README commit starting with <code>!! Whatever</code>.
-                </p>
+            <li>
+              <time datetime="2025-09-04">2025-09-04</time>
+              <div>
+                <h3>Create hi.txt <span class="hash">6788fee</span></h3>
+                <p>Added a simple plain-text hello file by Sami Benx.</p>
               </div>
             </li>
-            <li class="timeline-item">
-              <time class="timeline-date" datetime="2025-09-04">2025-09-04</time>
-              <div class="timeline-content">
-                <div class="timeline-head">
-                  <p class="timeline-msg">init HTML</p>
-                  <span class="commit-hash">5367a68</span>
-                </div>
-                <p class="timeline-desc">
-                  Initial commit creating <code>hello.html</code> — the seed of the repo.
-                </p>
+            <li>
+              <time datetime="2025-09-04">2025-09-04</time>
+              <div>
+                <h3>Create README.md <span class="hash">9078c98</span></h3>
+                <p>First README commit starting with <code>!! Whatever</code>.</p>
+              </div>
+            </li>
+            <li>
+              <time datetime="2025-09-04">2025-09-04</time>
+              <div>
+                <h3>init HTML <span class="hash">5367a68</span></h3>
+                <p>Initial commit creating <code>hello.html</code> — the seed of the repo.</p>
               </div>
             </li>
           </ol>
         </div>
       </section>
 
-      <section class="section" id="sandbox">
-        <div class="container">
-          <div class="section-header">
+      <section class="sec" id="sandbox">
+        <div class="wrap">
+          <div class="sec-head">
             <div>
-              <span class="section-kicker">03 / Interactive Playground</span>
-              <h2 class="section-title">Try HTML live</h2>
+              <span class="kicker">03 / Interactive Playground</span>
+              <h2>Try HTML live</h2>
             </div>
-            <p class="section-note">
-              Edit HTML &amp; CSS directly in your browser. Everything renders inside a
-              sandboxed iframe with scripts disabled.
-            </p>
+            <p>Presets load via HTMX; edits render live inside a sandboxed iframe.</p>
           </div>
 
-          <div class="playground">
-            <div class="playground-bar">
-              <div class="preset-group" role="group" aria-label="HTML presets">
-                <button class="preset-btn is-active" type="button" id="preset-hello" data-preset="hello">
-                  hello.html
-                </button>
-                <button class="preset-btn" type="button" id="preset-card" data-preset="card">
-                  Styled card
-                </button>
-                <button class="preset-btn" type="button" id="preset-notes" data-preset="notes">
-                  Simple list
-                </button>
+          <div class="panel-card">
+            <div class="toolbar">
+              <div class="tabs">
+                <nav role="tablist" aria-label="HTML presets">
+                  <button type="button" class="btn" data-variant="ghost" data-size="sm" role="tab" aria-selected="true" hx-get="partials/pg-hello.html" hx-target="#pg-src">hello.html</button>
+                  <button type="button" class="btn" data-variant="ghost" data-size="sm" role="tab" aria-selected="false" hx-get="partials/pg-card.html" hx-target="#pg-src">Styled card</button>
+                  <button type="button" class="btn" data-variant="ghost" data-size="sm" role="tab" aria-selected="false" hx-get="partials/pg-notes.html" hx-target="#pg-src">Simple list</button>
+                </nav>
               </div>
-              <button class="tool-btn" type="button" id="reset-sandbox">Reset</button>
+              <button type="button" class="btn" data-variant="outline" data-size="sm" id="pg-reset" onclick="document.querySelector('#sandbox [aria-selected=true]').click()">Reset</button>
             </div>
-            <div class="playground-grid">
-              <div class="editor-pane">
-                <label class="pane-label" for="sandbox-editor">HTML Source</label>
-                <textarea
-                  class="code-editor"
-                  id="sandbox-editor"
-                  spellcheck="false"
-                  aria-label="Editable HTML source code"
-                ></textarea>
+            <div class="pg-grid">
+              <div class="pg-pane">
+                <label class="pg-label" for="pg-src">HTML Source</label>
+                <textarea id="pg-src" spellcheck="false" oninput="pgSync()">&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;body style="font-family: system-ui, sans-serif; padding: 24px; color: #181715;"&gt;
+    &lt;h2 style="margin-top: 0;"&gt;Hello HTML X&lt;/h2&gt;
+    &lt;p&gt;Enhanced remotely with VS Code "remote repo!"&lt;/p&gt;
+    &lt;p style="color: #b84a27; font-weight: 600;"&gt;Built with HTMX + Basecoat CSS.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
               </div>
-              <div class="preview-pane">
-                <span class="pane-label">Live Output</span>
-                <iframe
-                  class="sandbox-iframe"
-                  id="sandbox-output"
-                  title="Live HTML playground preview"
-                  sandbox=""
-                ></iframe>
+              <div class="pg-pane">
+                <span class="pg-label">Live Output</span>
+                <iframe id="pg-out" title="Live HTML playground preview" sandbox=""></iframe>
               </div>
             </div>
           </div>
@@ -354,17 +211,32 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>xCyborg/html · Hosted on GitHub Pages</span>
+      <div class="wrap footer-in">
+        <span>xCyborg/html · HTMX + Basecoat CSS</span>
         <div class="footer-links">
           <a href="hello.html">hello.html</a>
           <a href="hi.txt">hi.txt</a>
           <a href="https://github.com/xCyborg/html" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/xCyborg/html/tree/master" target="_blank" rel="noopener noreferrer">master</a>
+          <a href="https://github.com/xCyborg/html/tree/htmx-basecoat" target="_blank" rel="noopener noreferrer">htmx-basecoat</a>
         </div>
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+      // Tiny glue (~10 lines): sync playground iframe + keep aria-selected in sync on tab clicks
+      const pgSync = () => (pgOut.srcdoc = pgSrc.value);
+      const pgSrc = document.getElementById("pg-src");
+      const pgOut = document.getElementById("pg-out");
+      pgSync();
+      document.addEventListener("click", (e) => {
+        const tab = e.target.closest("[role='tab']");
+        if (!tab) return;
+        tab.closest("[role='tablist']").querySelectorAll("[role='tab']").forEach((b) => b.setAttribute("aria-selected", b === tab));
+      });
+      document.addEventListener("htmx:afterSettle", (e) => {
+        if (e.target.id === "pg-src") { pgSrc.value = pgSrc.textContent; pgSync(); }
+        window.basecoat?.initAll();
+      });
+    </script>
   </body>
 </html>
